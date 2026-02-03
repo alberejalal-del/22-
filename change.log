@@ -1,0 +1,74 @@
+Notepad++ v8.9.1 regression fixes, bug-fixes & new improvements:
+
+ 1. Fix EOL duplication regression when playing back old recorded macros.
+ 2. Remedy search failure for pasted text containing trailing invisible EOL character.
+ 3. Fix customized context menu regression where separator (id="0") escapes FolderName submenu.
+ 4. Fix issue where a single undo reverted multiple changes after macro execution.
+ 5. Fix visual glitch when dragging dockable dialogs on a 2nd monitor.
+ 6. Fix inconsistent automatic search mode switching (RegEx to Extended) in Find dialog.
+ 7. Fix incorrect URL parsing caused by Unicode special spaces.
+ 8. Update to Boost 1.90.0.
+ 9. Improve update themes feature: fix JavaScript.js edge case.
+10. Update javascript.js to better match javascript (embedded) in all themes.
+11. Function List: enhance for Perl & PHP; add for Nim.
+12. Fix comments and highlighting in TCL.
+13. Update perl keywords and autocomplete for 5.42.
+14. Improvement: display Find dialog status message with invisible characters warning.
+
+
+
+Get more info on
+https://notepad-plus-plus.org/downloads/v8.9.1/
+
+
+Include<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dark Fantasy Calculator</title>
+    <style>
+        body { background: #0a0a0c; color: #d4af37; font-family: 'Segoe UI', serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .calc-wrap { background: #121216; border: 2px solid #3e3e4a; padding: 20px; border-radius: 8px; width: 320px; box-shadow: 0 0 20px #000; }
+        .screen { background: #000; border: 1px solid #d4af37; color: #fff; padding: 15px; text-align: left; font-size: 1.5rem; margin-bottom: 15px; min-height: 40px; box-shadow: inset 0 0 8px #d4af3744; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        button { background: #1c1c22; border: 1px solid #444; color: #b8b8b8; padding: 15px; cursor: pointer; transition: 0.2s; font-weight: bold; }
+        button:hover { background: #d4af37; color: #000; }
+        .op { color: #cf4545; }
+        .eq { grid-column: span 2; background: #2d4a2d; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="calc-wrap">
+    <div style="text-align:center; font-size:0.8rem; margin-bottom:10px; opacity:0.6;">آلة الحساب المحرمة</div>
+    <div id="scr" class="screen">0</div>
+    <div class="grid">
+        <button onclick="clr()">C</button>
+        <button class="op" onclick="ins('**')">^</button>
+        <button class="op" onclick="ins('/')">/</button>
+        <button class="op" onclick="del()">⌫</button>
+        
+        <button onclick="ins('7')">7</button><button onclick="ins('8')">8</button><button onclick="ins('9')">9</button>
+        <button class="op" onclick="ins('*')">×</button>
+        
+        <button onclick="ins('4')">4</button><button onclick="ins('5')">5</button><button onclick="ins('6')">6</button>
+        <button class="op" onclick="ins('-')">-</button>
+        
+        <button onclick="ins('1')">1</button><button onclick="ins('2')">2</button><button onclick="ins('3')">3</button>
+        <button class="op" onclick="ins('+')">+</button>
+        
+        <button onclick="ins('0')">0</button><button onclick="ins('.')">.</button>
+        <button class="eq" onclick="res()">=</button>
+    </div>
+</div>
+
+<script>
+    let s = document.getElementById('scr');
+    function ins(v) { if(s.innerText=='0') s.innerText=v; else s.innerText+=v; }
+    function clr() { s.innerText='0'; }
+    function del() { s.innerText = s.innerText.length>1 ? s.innerText.slice(0,-1) : '0'; }
+    function res() { try { s.innerText = eval(s.innerText); } catch { s.innerText='Error'; setTimeout(clr,1000); } }
+</script>
+
+</body>
+</html>
